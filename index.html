@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JavaScript — вариант 2</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="js/countdown.js"></script>
+  <script defer src="js/accordion.js"></script>
+  <script defer src="js/slider.js"></script>
+  <script defer src="js/tabs.js"></script>
+  <script defer src="js/todo.js"></script>
+  <script defer src="js/random.js"></script>
+  <script defer src="js/dropdown.js"></script>
+</head>
+<body>
+  <header class="page-header">
+    <span class="eyebrow">Практическая работа · вариант 2</span>
+    <h1>Компоненты JavaScript</h1>
+    <p>Семь интерактивных блоков на HTML, CSS и JavaScript.</p>
+    <nav aria-label="Компоненты">
+      <a href="#countdown">Таймер</a><a href="#accordion">Аккордеон</a><a href="#slider">Слайдер</a>
+      <a href="#tabs">Вкладки</a><a href="#todo">Задачи</a><a href="#random">Числа</a><a href="#dropdown">Меню</a>
+    </nav>
+  </header>
+  <main>
+    <section class="component" id="countdown" aria-labelledby="countdown-title">
+      <h2 id="countdown-title">Таймер обратного отсчёта</h2>
+      <form id="countdown-form">
+        <label for="deadline">Дата и время завершения</label>
+        <input id="deadline" type="datetime-local" required>
+        <div class="actions"><button type="submit">Запустить</button><button type="button" class="secondary" id="countdown-reset">Сбросить</button></div>
+      </form>
+      <div class="countdown-display" role="timer" aria-label="Оставшееся время">
+        <div><strong id="days">00</strong><span>дней</span></div><div><strong id="hours">00</strong><span>часов</span></div>
+        <div><strong id="minutes">00</strong><span>минут</span></div><div><strong id="seconds">00</strong><span>секунд</span></div>
+      </div>
+      <p class="status" id="countdown-status" role="status">Выберите дату и запустите таймер.</p>
+    </section>
+
+    <section class="component" id="accordion" aria-labelledby="accordion-title">
+      <h2 id="accordion-title">Аккордеон</h2>
+      <div class="accordion-item">
+        <h3><button id="accordion-button-1" aria-expanded="true" aria-controls="accordion-panel-1">Что такое DOM?<span aria-hidden="true">−</span></button></h3>
+        <div id="accordion-panel-1" role="region" aria-labelledby="accordion-button-1"><p>DOM — объектная модель документа. Через неё JavaScript читает содержимое страницы и изменяет элементы HTML.</p></div>
+      </div>
+      <div class="accordion-item">
+        <h3><button id="accordion-button-2" aria-expanded="false" aria-controls="accordion-panel-2">Как работают события?<span aria-hidden="true">+</span></button></h3>
+        <div id="accordion-panel-2" role="region" aria-labelledby="accordion-button-2" hidden><p>Браузер создаёт событие при действии пользователя. Обработчик addEventListener запускает функцию в ответ на нажатие, ввод или другое событие.</p></div>
+      </div>
+      <div class="accordion-item">
+        <h3><button id="accordion-button-3" aria-expanded="false" aria-controls="accordion-panel-3">Для чего нужен localStorage?<span aria-hidden="true">+</span></button></h3>
+        <div id="accordion-panel-3" role="region" aria-labelledby="accordion-button-3" hidden><p>localStorage сохраняет строки в браузере между открытиями страницы. В этом проекте он используется для списка задач.</p></div>
+      </div>
+    </section>
+
+    <section class="component wide" id="slider" aria-labelledby="slider-title">
+      <div class="section-heading"><h2 id="slider-title">Слайдер изображений</h2><span id="slide-counter">1 / 5</span></div>
+      <div class="slider" role="region" aria-roledescription="карусель" aria-label="Постеры фильмов и мультсериалов" tabindex="0">
+        <figure class="slide" ><img src="images/azkaban.webp" alt="Постер «Гарри Поттер и узник Азкабана»"><figcaption>Гарри Поттер и узник Азкабана</figcaption></figure>
+        <figure class="slide" hidden><img src="images/hunger-games.webp" alt="Постер «Голодные игры: Рассвет жатвы»"><figcaption>Голодные игры: Рассвет жатвы</figcaption></figure>
+        <figure class="slide" hidden><img src="images/ultron.webp" alt="Постер «Мстители: Эра Альтрона»"><figcaption>Мстители: Эра Альтрона</figcaption></figure>
+        <figure class="slide" hidden><img src="images/garden-wall.webp" alt="Постер «По ту сторону изгороди»"><figcaption>По ту сторону изгороди</figcaption></figure>
+        <figure class="slide" hidden><img src="images/coraline.webp" alt="Постер «Коралина в Стране Кошмаров»"><figcaption>Коралина в Стране Кошмаров</figcaption></figure>
+        <button type="button" class="slider-arrow previous" aria-label="Предыдущий постер">←</button>
+        <button type="button" class="slider-arrow next" aria-label="Следующий постер">→</button>
+      </div>
+      <div class="slider-controls">
+        <div class="slide-dots" aria-label="Выбор постера">
+          <button type="button" aria-label="Постер 1" aria-current="true"></button>
+          <button type="button" aria-label="Постер 2"></button>
+          <button type="button" aria-label="Постер 3"></button>
+          <button type="button" aria-label="Постер 4"></button>
+          <button type="button" aria-label="Постер 5"></button>
+        </div>
+        <button type="button" class="secondary" id="autoplay" aria-pressed="false">Автопоказ</button>
+      </div>
+      <p class="visually-hidden" id="slide-status" role="status"></p>
+    </section>
+
+    <section class="component" id="tabs" aria-labelledby="tabs-title">
+      <h2 id="tabs-title">Вкладки</h2>
+      <div class="tab-list" role="tablist" aria-label="Веб-технологии">
+        <button id="tab-html" role="tab" aria-selected="true" aria-controls="panel-html" tabindex="0">HTML</button>
+        <button id="tab-css" role="tab" aria-selected="false" aria-controls="panel-css" tabindex="-1">CSS</button>
+        <button id="tab-js" role="tab" aria-selected="false" aria-controls="panel-js" tabindex="-1">JavaScript</button>
+      </div>
+      <div id="panel-html" class="tab-panel" role="tabpanel" aria-labelledby="tab-html" tabindex="0"><h3>Структура страницы</h3><p>HTML задаёт заголовки, формы, изображения и другие элементы документа.</p><code>&lt;h1&gt;Привет, мир!&lt;/h1&gt;</code></div>
+      <div id="panel-css" class="tab-panel" role="tabpanel" aria-labelledby="tab-css" tabindex="0" hidden><h3>Внешний вид</h3><p>CSS описывает цвета, размеры, расположение и адаптацию элементов.</p><code>h1 { color: #3559b7; }</code></div>
+      <div id="panel-js" class="tab-panel" role="tabpanel" aria-labelledby="tab-js" tabindex="0" hidden><h3>Поведение</h3><p>JavaScript реагирует на действия пользователя и изменяет страницу.</p><code>button.addEventListener('click', showPanel);</code></div>
+    </section>
+
+    <section class="component" id="todo" aria-labelledby="todo-title">
+      <h2 id="todo-title">To-Do список</h2>
+      <form id="todo-form"><label for="task-text">Новая задача</label><div class="input-row"><input id="task-text" required maxlength="200" placeholder="Например, повторить события DOM"><button type="submit">Добавить</button></div></form>
+      <div class="todo-filters" role="group" aria-label="Фильтр задач">
+        <button type="button" data-filter="all" aria-pressed="true">Все</button><button type="button" data-filter="active" aria-pressed="false">Активные</button><button type="button" data-filter="done" aria-pressed="false">Готовые</button>
+      </div>
+      <ul id="task-list" class="task-list"></ul><p id="todo-empty">Задач пока нет.</p>
+      <div class="todo-footer"><span id="todo-count" role="status">Осталось 0</span><button type="button" class="text-button" id="clear-done">Удалить выполненные</button></div>
+      <p class="status" id="todo-status" role="status"></p>
+    </section>
+
+    <section class="component" id="random" aria-labelledby="random-title">
+      <h2 id="random-title">Генератор случайных чисел</h2>
+      <form id="random-form"><div class="field-grid"><label>Минимум<input id="random-min" type="number" value="1" min="-1000000000" max="1000000000" step="1" required></label><label>Максимум<input id="random-max" type="number" value="100" min="-1000000000" max="1000000000" step="1" required></label></div><button type="submit">Сгенерировать</button></form>
+      <output id="random-result" class="random-result" aria-live="polite">—</output>
+      <p id="random-status" class="status" role="status">Обе границы включены в диапазон.</p>
+    </section>
+
+    <section class="component" id="dropdown" aria-labelledby="dropdown-title">
+      <h2 id="dropdown-title">Выпадающее меню</h2>
+      <p>Выберите компонент, чтобы перейти к нему.</p>
+      <div class="dropdown">
+        <button id="dropdown-toggle" type="button" aria-expanded="false" aria-controls="dropdown-panel">Перейти к компоненту <span aria-hidden="true">⌄</span></button>
+        <nav id="dropdown-panel" class="dropdown-panel" aria-label="Быстрые переходы" hidden>
+          <a href="#countdown">Таймер</a><a href="#accordion">Аккордеон</a><a href="#slider">Слайдер</a>
+          <a href="#tabs">Вкладки</a><a href="#todo">To-Do список</a><a href="#random">Генератор чисел</a>
+        </nav>
+      </div>
+      <p class="hint">Меню закрывается по Escape и нажатию вне блока.</p>
+    </section>
+  </main>
+  <footer>HTML · CSS · JavaScript — вариант 2</footer>
+</body>
+</html>
